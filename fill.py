@@ -13,7 +13,7 @@ if not all(values.values()):
     sys.exit("SUPABASE_URL and SUPABASE_KEY must be set")
 
 found = set()
-for path in site.rglob("*.js"):
+for path in [*site.rglob("*.js"), *site.rglob("*.html")]:
     text = path.read_text(encoding="utf-8")
     for placeholder, value in values.items():
         if placeholder in text:
